@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hero Domingo – BSIT Student Portfolio" />
+  <title>Hero Domingo · raw portfolio</title>
+  <!-- fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Clash+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- AOS (still used but minimal) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    /* ----- RESET & TOUGH VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --background: #f2efe9;
+      --surface: #ffffff;
+      --text-primary: #121212;
+      --text-secondary: #3d3d3d;
+      --accent: #ff4d01;
+      --accent-2: #3a5a9c;
+      --border-heavy: 4px solid #121212;
+      --border-light: 2px solid #121212;
+      --shadow-hard: 8px 8px 0 #121212;
+      --shadow-hard-hover: 12px 12px 0 #121212;
+      --grid-gap: 2rem;
+      --font-head: "Clash Display", sans-serif;
+      --font-body: "Archivo", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --background: #1b1b1b;
+      --surface: #2a2a2a;
+      --text-primary: #f0f0f0;
+      --text-secondary: #c0c0c0;
+      --accent: #ff884d;
+      --accent-2: #7b9fe0;
+      --border-heavy: 4px solid #f0f0f0;
+      --border-light: 2px solid #f0f0f0;
+      --shadow-hard: 8px 8px 0 #f0f0f0;
+    }
+
+    body {
+      background-color: var(--background);
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      line-height: 1.4;
+      transition: background-color 0.2s, color 0.2s;
+      padding: 1.5rem;
+    }
+
+    /* ----- BRUTALIST GLOBAL ----- */
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ----- NAVIGATION — chunky, grounded ----- */
+    nav {
+      background: var(--surface);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-hard);
+      padding: 0.8rem 2rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      background: var(--accent);
+      color: white;
+      padding: 0.2rem 1.2rem;
+      border: var(--border-light);
+      transform: rotate(-1deg);
+      box-shadow: 4px 4px 0 #121212;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      list-style: none;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.5rem 1rem;
+      border: 2px solid transparent;
+      transition: 0.1s linear;
+      background: var(--surface);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      border: var(--border-light);
+      box-shadow: 4px 4px 0 #121212;
+      background: var(--accent);
+      color: white;
+    }
+
+    .nav-btn {
+      background: var(--accent-2) !important;
+      color: white !important;
+      border: var(--border-light) !important;
+      box-shadow: 4px 4px 0 #121212;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: var(--border-light);
+      font-size: 1.4rem;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+      background: var(--surface);
+      box-shadow: 4px 4px 0 #121212;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: var(--surface);
+      border: var(--border-light);
+      font-size: 2rem;
+      padding: 0.2rem 1.2rem;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 #121212;
+    }
+
+    /* mobile overlay */
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.2s;
+    }
+
+    /* ----- PAGES ----- */
+    .page {
+      display: none;
+      min-height: 70vh;
+    }
+
+    .page.active {
+      display: block;
+      animation: brutalFade 0.3s ease;
+    }
+
+    @keyframes brutalFade {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----- HOME — split brutal ----- */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--grid-gap);
+      margin-bottom: 4rem;
+    }
+
+    .hero-content {
+      background: var(--surface);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-hard);
+      padding: 2.5rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border: var(--border-light);
+      font-weight: 700;
+      margin-bottom: 2rem;
+      box-shadow: 4px 4px 0 #121212;
+    }
+
+    .hero-title {
+      font-size: 4.5rem;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .gradient-text {
+      background: var(--accent);
+      color: white;
+      display: inline-block;
+      padding: 0 0.4rem;
+      transform: rotate(-1deg);
+      border: var(--border-light);
+      box-shadow: 6px 6px 0 #121212;
+    }
+
+    .hero-sub {
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      border-left: 8px solid var(--accent);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border: var(--border-light);
+      background: var(--surface);
+      cursor: pointer;
+      box-shadow: 5px 5px 0 #121212;
+      transition: 0.1s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 7px 7px 0 #121212;
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 10px 10px 0 #121212;
+    }
+
+    .quick-stats {
+      display: flex;
+      gap: 2.5rem;
+      border-top: 4px solid var(--text-primary);
+      padding-top: 1.8rem;
+    }
+
+    .quick-stat-number {
+      font-family: var(--font-head);
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+      background: var(--accent-2);
+      color: white;
+      padding: 0 0.3rem;
+      border: var(--border-light);
+    }
+
+    /* ----- HERO VISUAL (avatar with brutal frame) ----- */
+    .hero-visual {
+      background: var(--surface);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-hard);
+      padding: 1.5rem;
+    }
+
+    .hero-avatar-wrap {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: transparent;
+      border: var(--border-light);
+      box-shadow: 10px 10px 0 #121212;
+      overflow: hidden;
+    }
+
+    .hero-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%);
+    }
+
+    /* tech stack as brutal blocks */
+    .tech-stack-section {
+      background: var(--surface);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-hard);
+      padding: 2.5rem;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      margin-bottom: 2rem;
+      border-bottom: 4px solid;
+      display: inline-block;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .tech-item {
+      background: var(--background);
+      border: var(--border-light);
+      padding: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      box-shadow: 5px 5px 0 #121212;
+    }
+
+    .tech-item i {
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    /* about page brutal card with expanded info */
+    .brutal-card {
+      background: var(--surface);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-hard);
+      padding: 2.5rem;
+    }
+
+    .profile-header {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 4px solid var(--text-primary);
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .profile-image {
+      width: 140px;
+      height: 140px;
+      border: var(--border-light);
+      box-shadow: 8px 8px 0 #121212;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .profile-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .info-grid-compact {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-block {
+      background: var(--background);
+      border: var(--border-light);
+      padding: 1.5rem;
+      box-shadow: 5px 5px 0 #121212;
+    }
+
+    .info-block h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.5rem;
+    }
+
+    .info-block ul {
+      list-style: none;
+    }
+
+    .info-block li {
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1rem;
+    }
+
+    .info-block li i {
+      width: 1.5rem;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    .interest-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .interest-tag {
+      background: var(--accent);
+      color: white;
+      padding: 0.4rem 1rem;
+      border: var(--border-light);
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 3px 3px 0 #121212;
+    }
+
+    /* projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-hard);
+      transition: 0.1s;
+      cursor: pointer; /* indicates clickable */
+    }
+
+    .project-card:hover {
+      transform: translate(-5px, -5px);
+      box-shadow: 15px 15px 0 #121212;
+    }
+
+    .project-image {
+      height: 180px;
+      background: var(--accent-2);
+      border-bottom: var(--border-heavy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+    }
+
+    .project-content {
+      padding: 1.5rem;
+    }
+
+    /* footer */
+    .main-footer {
+      margin-top: 5rem;
+      background: var(--surface);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-hard);
+      padding: 2rem 0;
+    }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--accent);
+      color: white;
+      border: var(--border-light);
+      box-shadow: 6px 6px 0 #121212;
+      padding: 1rem 2rem;
+      font-weight: 700;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: 0.2s;
+      z-index: 9999;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      width: 60px;
+      height: 60px;
+      background: var(--accent-2);
+      border: var(--border-light);
+      box-shadow: 5px 5px 0 #121212;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.2s;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--surface);
+        flex-direction: column;
+        padding: 6rem 2rem;
+        border-right: var(--border-heavy);
+        box-shadow: 10px 0 0 #121212;
+        transition: left 0.3s;
+        z-index: 1000;
+      }
+      .nav-links.show { left: 0; }
+      .nav-toggle { display: block; }
+      .hero-title { font-size: 3rem; }
+      .info-grid-compact { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="nav-overlay"></div>
+<nav>
+  <div class="nav-logo">HD</div>
+  <ul class="nav-links">
+    <li><a href="#" data-page="home" class="active">[home]</a></li>
+    <li><a href="#" data-page="about">[about]</a></li>
+    <li><a href="#" data-page="projects">[work]</a></li>
+    <li><a href="#" data-page="contact">[contact]</a></li>
+    <li><a href="#" data-page="it-video">[it video]</a></li>
+    <li><a href="#" data-page="login" class="nav-btn">[login]</a></li>
+    <li><button id="theme-btn" class="theme-toggle" title="mode"><i class="fa-solid fa-sun"></i></button></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<!-- HOME PAGE (brutal reinterpretation) -->
+<main id="home" class="page active">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content" data-aos="fake-aos">
+        <span class="hero-tag"><i class="fa-regular fa-hand-peace"></i> open to collab</span>
+        <h1 class="hero-title">Hero <span class="gradient-text">Domingo</span> <br> builds tough web</h1>
+        <div class="hero-sub">BSIT @ OLSHCO · I make interfaces that don't break. Functional, bold, and honest.</div>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" onclick="showPage('projects')"><i class="fa-regular fa-eye"></i> projects</button>
+          <button class="btn" onclick="showPage('contact')"><i class="fa-regular fa-paper-plane"></i> contact</button>
+        </div>
+        <div class="quick-stats">
+          <div><span class="quick-stat-number">3</span> years</div>
+          <div><span class="quick-stat-number">18</span> projects</div>
+          <div><span class="quick-stat-number">9</span> tools</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-avatar-wrap">
+          <img src="https://scontent.fmnl17-8.fna.fbcdn.net/v/t39.30808-6/518314080_122165328368495822_4449193135413290538_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeFBLEHUkYC7C3PrJY7isnAJrR3dzVvo9N6tHd3NW-j03p_mW08BnhTDO_cC7aubOfa6egJwHBtg-z6z7zHwTxA2&_nc_ohc=oozI9KuJgMYQ7kNvwFhV0x6&_nc_oc=AdnKBbF0W4oPuD51l65iSRzf0AlvYydK1gkNuDe80MgBln-ISe913aLCV7Ib37H7Jk8&_nc_zt=23&_nc_ht=scontent.fmnl17-8.fna&_nc_gid=m6GLWUtiNmWaKosts9o5BA&_nc_ss=8&oh=00_AfzJUoCBh1AzCC2i8KMz3rN6o2xvf3tcE6NIDZ--KD7Bqw&oe=69BBF4F1" alt="Hero Domingo">
+        </div>
+      </div>
+    </div>
+
+    <!-- tech stack brutal edition -->
+    <div class="tech-stack-section">
+      <h2 class="section-title">/stack</h2>
+      <div class="tech-grid">
+        <div class="tech-item"><i class="fa-brands fa-html5"></i> HTML5</div>
+        <div class="tech-item"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
+        <div class="tech-item"><i class="fa-brands fa-js"></i> JavaScript</div>
+        <div class="tech-item"><i class="fa-brands fa-react"></i> React</div>
+        <div class="tech-item"><i class="fa-brands fa-php"></i> PHP</div>
+        <div class="tech-item"><i class="fa-solid fa-database"></i> MySQL</div>
+        <div class="tech-item"><i class="fa-brands fa-figma"></i> Figma</div>
+        <div class="tech-item"><i class="fa-brands fa-git-alt"></i> Git</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ABOUT PAGE with more personal info about Hero -->
+<main id="about" class="page">
+  <div class="container">
+    <div class="brutal-card">
+      <div class="profile-header">
+        <div class="profile-image">
+          <img src="https://scontent.fmnl17-8.fna.fbcdn.net/v/t39.30808-6/518314080_122165328368495822_4449193135413290538_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeFBLEHUkYC7C3PrJY7isnAJrR3dzVvo9N6tHd3NW-j03p_mW08BnhTDO_cC7aubOfa6egJwHBtg-z6z7zHwTxA2&_nc_ohc=oozI9KuJgMYQ7kNvwFhV0x6&_nc_oc=AdnKBbF0W4oPuD51l65iSRzf0AlvYydK1gkNuDe80MgBln-ISe913aLCV7Ib37H7Jk8&_nc_zt=23&_nc_ht=scontent.fmnl17-8.fna&_nc_gid=m6GLWUtiNmWaKosts9o5BA&_nc_ss=8&oh=00_AfzJUoCBh1AzCC2i8KMz3rN6o2xvf3tcE6NIDZ--KD7Bqw&oe=69BBF4F1" alt="Hero">
+        </div>
+        <div>
+          <h2 style="font-size: 2.5rem;">Hero Domingo</h2>
+          <p style="font-size:1.6rem; color: var(--accent); font-weight: 600;">BSIT Student · OLSHCO</p>
+          <p style="font-size:1.2rem; margin-top: 0.5rem;">Guimba, Nueva Ecija · 21 years old</p>
+        </div>
+      </div>
+
+      <!-- Expanded info grid - personal, academic, etc. -->
+      <div class="info-grid-compact">
+        <!-- Personal -->
+        <div class="info-block">
+          <h3><i class="fa-regular fa-user"></i> personal</h3>
+          <ul>
+            <li><i class="fa-regular fa-calendar"></i> Birthdate: March 14, 2004</li>
+            <li><i class="fa-regular fa-flag"></i> Nationality: Filipino</li>
+            <li><i class="fa-regular fa-comment"></i> Languages: Tagalog, English</li>
+            <li><i class="fa-regular fa-heart"></i> Motto: "code. break. fix. repeat."</li>
+          </ul>
+        </div>
+        <!-- Academic -->
+        <div class="info-block">
+          <h3><i class="fa-regular fa-graduation-cap"></i> academic</h3>
+          <ul>
+            <li><i class="fa-regular fa-school"></i> OLSHCO · 2022 – present</li>
+            <li><i class="fa-regular fa-star"></i> GPA: 1.5 (dean's lister)</li>
+            <li><i class="fa-regular fa-certificate"></i> Cisco: Python Essentials</li>
+            <li><i class="fa-regular fa-chart-line"></i> Data Analytics cert (2024)</li>
+          </ul>
+        </div>
+        <!-- Interests / hobbies -->
+        <div class="info-block">
+          <h3><i class="fa-regular fa-compass"></i> interests</h3>
+          <div class="interest-items">
+            <span class="interest-tag">#webdev</span>
+            <span class="interest-tag">#gaming</span>
+            <span class="interest-tag">#keyboard</span>
+            <span class="interest-tag">#photography</span>
+            <span class="interest-tag">#sci-fi</span>
+            <span class="interest-tag">#tech</span>
+          </div>
+          <p style="margin-top: 1.5rem; font-style: italic;">"I spend my free time building side projects, playing indie games, and tinkering with mechanical keyboards."</p>
+        </div>
+        <!-- goals / aspirations -->
+        <div class="info-block">
+          <h3><i class="fa-regular fa-bullseye"></i> goals</h3>
+          <ul>
+            <li><i class="fa-regular fa-rocket"></i> become full‑stack dev</li>
+            <li><i class="fa-regular fa-briefcase"></i> internship 2025</li>
+            <li><i class="fa-regular fa-code"></i> contribute to open source</li>
+            <li><i class="fa-regular fa-plane"></i> attend tech confs</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- quick contact / social strip -->
+      <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center; border-top: 4px solid var(--text-primary); padding-top: 2rem; margin-top: 1rem;">
+        <span><i class="fa-regular fa-envelope" style="color: var(--accent);"></i> hero.dom@dev.local</span>
+        <span><i class="fa-regular fa-location-dot" style="color: var(--accent);"></i> Guimba, NE</span>
+        <span><i class="fa-regular fa-certificate" style="color: var(--accent);"></i> Python Essentials</span>
+        <span><i class="fa-regular fa-clock" style="color: var(--accent);"></i> Data Analytics cert</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- PROJECTS — with clickable cards (real links) -->
+<main id="projects" class="page">
+  <div class="container">
+    <h2 class="section-title">/works</h2>
+    <div class="projects-grid" id="projects-grid"></div>
+  </div>
+</main>
+
+<!-- CONTACT -->
+<main id="contact" class="page">
+  <div class="container" style="max-width:700px;">
+    <div class="brutal-card">
+      <h2 class="section-title">/reach out</h2>
+      <form id="contact-form">
+        <input type="text" placeholder="your name" style="width:100%; padding:1.2rem; margin-bottom:1rem; border:var(--border-light); background:var(--background); font-size:1.2rem;">
+        <input type="email" placeholder="email" style="width:100%; padding:1.2rem; margin-bottom:1rem; border:var(--border-light); background:var(--background);">
+        <textarea rows="4" placeholder="message" style="width:100%; padding:1.2rem; border:var(--border-light); background:var(--background); margin-bottom:1rem;"></textarea>
+        <button class="btn btn-primary" style="width:100%;">send</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- IT VIDEO -->
+<main id="it-video" class="page">
+  <div class="container">
+    <div class="brutal-card">
+      <h2 class="section-title">/IT video</h2>
+      <div style="border:var(--border-heavy); box-shadow:var(--shadow-hard);">
+        <video width="100%" controls poster="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800">
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p style="margin-top:2rem;">tech moves fast — i keep up.</p>
+    </div>
+  </div>
+</main>
+
+<!-- LOGIN/REGISTER (brutal tiny) -->
+<main id="login" class="page">
+  <div class="container" style="max-width:400px;">
+    <div class="brutal-card">
+      <h2>login</h2>
+      <form id="login-form"><input type="email" placeholder="email" style="width:100%; padding:1rem; margin:1rem 0;"><input type="password" placeholder="password" style="width:100%; padding:1rem; margin-bottom:1rem;"><button class="btn btn-primary" style="width:100%;">enter</button></form>
+      <p>no account? <a onclick="showPage('register')" style="cursor:pointer; text-decoration:underline;">register</a></p>
+    </div>
+  </div>
+</main>
+<main id="register" class="page">
+  <div class="container" style="max-width:400px;">
+    <div class="brutal-card">
+      <h2>register</h2>
+      <form><input placeholder="name" style="width:100%; padding:1rem;"><input type="email" placeholder="email" style="width:100%; padding:1rem; margin:1rem 0;"><input type="password" placeholder="password" style="width:100%; padding:1rem;"><button class="btn btn-primary" style="margin-top:1rem;">join</button></form>
+      <p>back to <a onclick="showPage('login')" style="cursor:pointer;">login</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="main-footer">
+  <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+    <span>© 2025 Hero Domingo — brutal edition</span>
+    <span><i class="fa-brands fa-github"></i> <i class="fa-brands fa-linkedin"></i></span>
+  </div>
+</footer>
+
+<div id="toast" class="toast">notification</div>
+<button id="back-to-top" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  (function() {
+    AOS.init({ duration: 500, once: true });
+    // theme
+    const themeBtn = document.getElementById('theme-btn');
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', saved);
+    themeBtn.innerHTML = saved === 'light' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+    themeBtn.addEventListener('click', ()=>{
+      const cur = html.getAttribute('data-theme');
+      const nxt = cur === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', nxt);
+      localStorage.setItem('theme', nxt);
+      themeBtn.innerHTML = nxt === 'light' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+      showToast('theme switched');
+    });
+
+    window.showPage = (pageId) => {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(pageId);
+      if(target) target.classList.add('active');
+      document.querySelectorAll('[data-page]').forEach(l => l.classList.remove('active'));
+      const activeLink = document.querySelector(`[data-page="${pageId}"]`);
+      if(activeLink) activeLink.classList.add('active');
+      if(window.innerWidth <= 800) closeMobileMenu();
+      history.pushState(null, '', `#${pageId}`);
+    };
+
+    document.querySelectorAll('[data-page]').forEach(link => {
+      link.addEventListener('click', (e) => { e.preventDefault(); showPage(link.dataset.page); });
+    });
+
+    // mobile
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.querySelector('.nav-links');
+    const overlay = document.querySelector('.nav-overlay');
+    const closeMobileMenu = () => { menu?.classList.remove('show'); overlay?.classList.remove('show'); document.body.style.overflow = ''; };
+    toggle?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menu?.classList.toggle('show');
+      overlay?.classList.toggle('show');
+      document.body.style.overflow = menu?.classList.contains('show') ? 'hidden' : '';
+    });
+    overlay?.addEventListener('click', closeMobileMenu);
+    document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', closeMobileMenu));
+
+    // ---------- PROJECTS with clickable links ----------
+    const grid = document.getElementById('projects-grid');
+    if(grid) {
+      // each project now has a link (simulated real work)
+      const projects = [
+        { title: 'Project 1', desc: 'HTML, CSS JS', tech: 'HTML/CSS', link: 'https://drive.google.com/file/d/1kR6P9-X96dZxyQw16LFFcS_urHSF6AG2/view?usp=drivesdk', icon: '📁' },
+        { title: 'Project 2', desc: 'HTML CSS JS', tech: 'W3C', link: 'https://drive.google.com/file/d/1kKx_ewq_lKQMkOKy0DDyLxvXnhjb3GkB/view?usp=drivesdk', icon: '⚛️' },
+        { title: 'Project 3', desc: 'HTML', tech: 'W3C', link: 'https://drive.google.com/file/d/1f4mhZnSPfHUHeTxpd0s8eKOnN8LfTvKn/view?usp=drivesdk', icon: '🗂️' },
+      ];
+      grid.innerHTML = projects.map(p => `
+        <div class="project-card" onclick="window.open('${p.link}', '_blank')" role="link" tabindex="0" title="view project: ${p.title}">
+          <div class="project-image">${p.icon}</div>
+          <div class="project-content">
+            <h3>${p.title}</h3>
+            <p>${p.desc} — ${p.tech}</p>
+            <span style="display:inline-block; margin-top:0.8rem; font-weight:600; color:var(--accent);">↗ click to open</span>
+          </div>
+        </div>`).join('');
+    }
+
+    // toast
+    window.showToast = (msg) => {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    };
+
+    // forms
+    document.querySelectorAll('form').forEach(f => f.addEventListener('submit', (e) => { e.preventDefault(); showToast('message sent (demo)'); }));
+
+    // back to top
+    const btt = document.getElementById('back-to-top');
+    window.addEventListener('scroll', ()=> { if(window.scrollY > 300) btt.classList.add('show'); else btt.classList.remove('show'); });
+    btt.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+    if(window.location.hash) showPage(window.location.hash.substring(1));
+  })();
+</script>
+</body>
+</html>
